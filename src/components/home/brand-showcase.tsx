@@ -2,17 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/utils";
 import type { Brand, Product } from "@/types";
 
 const tints: Record<string, string> = {
-  nova: "bg-[#EDE8F6]",
-  "urban-lab": "bg-[#E6EEE8]",
-  aura: "bg-[#F5E8ED]",
-  vertex: "bg-[#E5EDF3]",
-  mono: "bg-[#EBEBEB]",
-  terra: "bg-[#F1E9DE]",
+  nova: "bg-[#E8EEFF]",
+  "urban-lab": "bg-[#EEE8FF]",
+  aura: "bg-[#F3E9FF]",
+  vertex: "bg-[#E6F2FF]",
+  mono: "bg-[#ECEEF4]",
+  terra: "bg-[#E8ECF8]",
 };
 
 export function BrandShowcase({
@@ -27,14 +28,16 @@ export function BrandShowcase({
   if (!featured) return null;
 
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="House brands"
-          title="Brands Worth Discovering"
-          description="Independent labels we stock because they last — not because they shout."
-          href="/brands"
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="House brands"
+            title="Brands Worth Discovering"
+            description="Independent labels we stock because they last — not because they shout."
+            href="/brands"
+          />
+        </Reveal>
         <div className="grid gap-3 lg:grid-cols-12 lg:grid-rows-[minmax(220px,1fr)_minmax(220px,1fr)_auto]">
           <FeaturedBrand brand={featured} image={cover(featured.name)} className="lg:col-span-7 lg:row-span-2" />
           {rest.slice(0, 2).map((brand) => (
@@ -69,7 +72,7 @@ function FeaturedBrand({
     <Link
       href={`/products?brand=${encodeURIComponent(brand.name)}`}
       className={cn(
-        "group relative min-h-[320px] overflow-hidden rounded-[22px] bg-foreground text-background lg:min-h-full",
+        "shine group relative min-h-[320px] overflow-hidden bg-ink text-background transition-transform duration-500 hover:-translate-y-1 lg:min-h-full",
         className,
       )}
     >
@@ -78,14 +81,14 @@ function FeaturedBrand({
           src={image}
           alt=""
           fill
-          className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-105"
+          className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
           sizes="(max-width: 1024px) 100vw, 55vw"
         />
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/35 to-foreground/10" />
       <div className="relative flex h-full min-h-[320px] flex-col justify-end p-7 sm:p-9">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-background/60">House edit</p>
-        <h3 className="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">{brand.name}</h3>
+        <h3 className="mt-3 font-display text-5xl tracking-tight sm:text-7xl">{brand.name}</h3>
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-background/75">{brand.tagline}</p>
         <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium">
           Shop {brand.name}
@@ -113,7 +116,7 @@ function BrandTile({
     <Link
       href={`/products?brand=${encodeURIComponent(brand.name)}`}
       className={cn(
-        "group relative overflow-hidden rounded-[22px] px-6 py-6 transition-shadow hover:shadow-[var(--shadow)]",
+        "shine group relative overflow-hidden px-6 py-6 transition-transform duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow)]",
         tints[brand.slug] ?? "bg-card",
         compact ? "min-h-[200px]" : "min-h-[220px]",
         className,
@@ -130,13 +133,13 @@ function BrandTile({
       ) : null}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-2 -top-6 select-none text-[120px] font-semibold leading-none text-foreground/[0.07] transition-colors group-hover:text-foreground/[0.12]"
+        className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[132px] leading-none text-foreground/[0.08] transition-colors group-hover:text-accent/20"
       >
         {initial}
       </span>
       <div className="relative flex h-full min-h-[168px] flex-col justify-between">
         <div>
-          <h3 className="text-2xl font-semibold tracking-tight">{brand.name}</h3>
+          <h3 className="font-display text-3xl tracking-tight">{brand.name}</h3>
           <p className="mt-2 max-w-[18ch] text-sm leading-relaxed text-muted">{brand.tagline}</p>
         </div>
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">

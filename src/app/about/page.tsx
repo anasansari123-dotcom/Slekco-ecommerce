@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <Container className="py-14">
       <p className="eyebrow">Company</p>
-      <h1 className="mt-3 max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-6xl">
         A marketplace with an editor.
       </h1>
       <div className="mt-8 max-w-2xl space-y-4 text-[17px] leading-relaxed text-muted">

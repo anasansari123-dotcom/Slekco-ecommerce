@@ -34,15 +34,28 @@ export function Navbar() {
 
   return (
     <>
-      <div className="bg-foreground text-center text-[11px] font-medium uppercase tracking-[0.18em] text-background">
-        <p className="px-4 py-2">Complimentary shipping on orders over {formatPrice(FREE_SHIPPING_THRESHOLD)}</p>
+      <div className="overflow-hidden bg-ink text-background">
+        <div className="marquee-fade">
+          <div className="marquee-track flex items-center gap-10 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.22em]">
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i} className="flex shrink-0 items-center gap-10">
+                <span>Complimentary shipping over {formatPrice(FREE_SHIPPING_THRESHOLD)}</span>
+                <span className="text-accent">◆</span>
+                <span>30-day considered returns</span>
+                <span className="text-accent">◆</span>
+                <span>Six houses. One standard.</span>
+                <span className="text-accent">◆</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
       <header
         className={cn(
           "sticky top-0 z-40 border-b transition-shadow",
           scrolled
-            ? "border-border/80 bg-background/90 shadow-[0_8px_24px_-16px_rgb(20_20_19/0.5)] backdrop-blur-md"
-            : "border-transparent bg-background/80 backdrop-blur-sm",
+            ? "border-border/80 bg-background/85 shadow-[0_12px_40px_-24px_rgb(17_16_14/0.45)] backdrop-blur-md"
+            : "border-transparent bg-background/70 backdrop-blur-sm",
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-8">
@@ -62,7 +75,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+                className="nav-link text-[13px] font-medium tracking-wide text-foreground/70 transition-colors hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -72,15 +85,15 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Search"
-              className="flex size-10 items-center justify-center"
+              className="flex size-10 items-center justify-center transition-transform hover:scale-110 active:scale-95"
               onClick={() => setSearchOpen(true)}
             >
               <Search className="size-[18px]" />
             </button>
-            <Link href="/account" aria-label="Account" className="hidden size-10 items-center justify-center sm:flex">
+            <Link href="/account" aria-label="Account" className="hidden size-10 items-center justify-center transition-transform hover:scale-110 sm:flex">
               <User className="size-[18px]" />
             </Link>
-            <Link href="/wishlist" aria-label="Wishlist" className="relative hidden size-10 items-center justify-center sm:flex">
+            <Link href="/wishlist" aria-label="Wishlist" className="relative hidden size-10 items-center justify-center transition-transform hover:scale-110 sm:flex">
               <Heart className="size-[18px]" />
               {wishCount > 0 ? (
                 <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-foreground text-[10px] text-background">
@@ -91,12 +104,15 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Open cart"
-              className="relative flex size-10 items-center justify-center"
+              className="relative flex size-10 items-center justify-center transition-transform hover:scale-110 active:scale-95"
               onClick={() => setCartOpen(true)}
             >
               <ShoppingBag className="size-[18px]" />
               {count > 0 ? (
-                <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] text-white">
+                <span
+                  key={count}
+                  className="badge-pop absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-brand-gradient text-[10px] text-white"
+                >
                   {count}
                 </span>
               ) : null}

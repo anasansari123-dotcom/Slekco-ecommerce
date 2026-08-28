@@ -11,7 +11,7 @@ export default function WishlistPage() {
   return (
     <Container className="py-10 sm:py-14">
       <p className="eyebrow">Saved</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Wishlist</h1>
+      <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Wishlist</h1>
       <div className="mt-10">
         <WishlistView />
       </div>

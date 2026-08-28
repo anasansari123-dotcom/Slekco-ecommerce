@@ -9,7 +9,7 @@ export const Input = ({
     <input
       ref={ref}
       className={cn(
-        "h-11 w-full rounded-[8px] border border-border bg-card px-3.5 text-sm text-foreground placeholder:text-muted/80",
+        "h-11 w-full rounded-[2px] border border-border bg-card px-3.5 text-sm text-foreground placeholder:text-muted/80",
         "focus:border-foreground/30",
         className,
       )}

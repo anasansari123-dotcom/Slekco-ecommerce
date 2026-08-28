@@ -1,3 +1,4 @@
+import { BrandMarquee } from "@/components/home/brand-marquee";
 import { BrandShowcase } from "@/components/home/brand-showcase";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { FeaturedProducts } from "@/components/home/featured-products";
@@ -23,6 +24,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero products={featured.products} />
+      <BrandMarquee brands={brands} />
       <CategoryShowcase categories={categories} />
       <FeaturedProducts products={featured.products} />
       <PromoBanner product={featured.products[1] ?? featured.products[0]} />

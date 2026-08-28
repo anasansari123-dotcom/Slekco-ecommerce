@@ -15,49 +15,66 @@ export function Hero({ products }: { products: Product[] }) {
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: 22 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+          transition: { duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
 
   return (
     <section className="relative overflow-hidden">
-      <div className="texture absolute inset-0 opacity-70" />
+      <div className="texture absolute inset-0 opacity-80" />
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[-8%] top-8 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(75,91,255,0.12),transparent_70%)]"
+        className="orb-float pointer-events-none absolute -left-24 top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(46,139,255,0.18),transparent_68%)]"
+      />
+      <div
+        aria-hidden
+        className="orb-float-delayed pointer-events-none absolute right-[-6%] top-32 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(123,47,255,0.14),transparent_70%)]"
       />
 
-      <div className="relative mx-auto grid max-w-[1280px] content-start items-start gap-8 px-5 py-8 sm:gap-12 sm:px-8 sm:py-12 lg:min-h-[calc(100vh-120px)] lg:grid-cols-[1.02fr_0.98fr] lg:content-center lg:items-center lg:py-16">
+      <div className="relative mx-auto grid max-w-[1280px] content-start items-start gap-10 px-5 py-10 sm:gap-12 sm:px-8 sm:py-14 lg:min-h-[calc(100vh-132px)] lg:grid-cols-[1.05fr_0.95fr] lg:content-center lg:items-center lg:py-16">
         <div>
-          <motion.div className="flex items-center gap-3" {...fade(0)}>
-            <span className="h-6 w-[3px] rounded-full bg-gradient-to-b from-[#2E8BFF] to-[#7B2FFF]" />
-            <p className="eyebrow">The Slekco Edit · 2026</p>
-          </motion.div>
-
-          <motion.h1
-            className="mt-5 max-w-[13ch] text-5xl font-semibold leading-[0.94] tracking-tight sm:text-6xl lg:text-7xl"
-            {...fade(0.08)}
-          >
-            Everything Worth Having.
-            <span className="block text-muted">In One Place.</span>
-          </motion.h1>
-
-          <motion.p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg" {...fade(0.16)}>
-            Explore thoughtfully selected products from brands you&apos;ll love — objects with restraint, not noise.
+          <motion.p className="eyebrow flex items-center gap-3" {...fade(0)}>
+            <span className="h-px w-8 bg-brand-gradient" />
+            The Atelier Edit · 2026
           </motion.p>
 
-          <motion.div className="mt-8 flex flex-wrap gap-3" {...fade(0.22)}>
-            <Link href="/products" className={buttonVariants({ size: "lg" })}>
-              Explore Collection
+          <motion.h1
+            className="mt-6 max-w-[11ch] font-display text-[3.35rem] leading-[0.9] tracking-tight sm:text-7xl lg:text-[5.4rem]"
+            {...fade(0.08)}
+          >
+            Everything Worth{" "}
+            <span className="italic text-gradient">Having.</span>
+            <span className="mt-2 block text-[0.72em] text-foreground/55">In one quiet place.</span>
+          </motion.h1>
+
+          <motion.p className="mt-7 max-w-md text-base leading-relaxed text-muted sm:text-lg" {...fade(0.16)}>
+            Independent houses. Considered objects. A marketplace that edits — so you never have to wade through noise.
+          </motion.p>
+
+          <motion.div className="mt-9 flex flex-nowrap gap-2 sm:gap-3" {...fade(0.22)}>
+            <Link
+              href="/products"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-w-0 flex-1 px-2 text-[10px] sm:flex-none sm:px-7 sm:text-[13px]",
+              )}
+            >
+              Enter the collection
             </Link>
-            <Link href="/products?sort=newest" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              Shop New Arrivals
+            <Link
+              href="/products?sort=newest"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "min-w-0 flex-1 px-2 text-[10px] sm:flex-none sm:px-7 sm:text-[13px]",
+              )}
+            >
+              New arrivals
             </Link>
           </motion.div>
         </div>
 
-        <motion.div className="relative h-[340px] sm:h-[600px] lg:h-[640px]" {...fade(0.1)}>
+        <motion.div className="relative h-[340px] sm:h-[600px] lg:h-[640px]" {...fade(0.12)}>
           <div className="absolute right-0 top-10 hidden h-[76%] w-[70%] rounded-[28px] bg-foreground sm:block" />
 
           {primary ? (

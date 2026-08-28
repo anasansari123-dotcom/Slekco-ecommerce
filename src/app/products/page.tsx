@@ -24,8 +24,11 @@ export default async function ProductsPage({
 
   return (
     <Container className="py-10 sm:py-14">
-      <p className="eyebrow">Catalog</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">All products</h1>
+      <p className="eyebrow flex items-center gap-3">
+        <span className="h-px w-8 bg-brand-gradient" />
+        Catalog
+      </p>
+      <h1 className="mt-4 font-display text-4xl leading-tight sm:text-6xl">All products</h1>
       <p className="mt-3 max-w-xl text-muted">
         Search, filter, and sort the full Slekco edit. Every result comes from the catalog API.
       </p>

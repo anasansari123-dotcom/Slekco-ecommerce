@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Input } from "@/components/ui/input";
+import { Reveal } from "@/components/ui/reveal";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations";
 
 export function Newsletter() {
@@ -21,16 +22,19 @@ export function Newsletter() {
   });
 
   return (
-    <section className="py-8 pb-20">
+    <section className="bg-ink py-16 text-background sm:py-24">
       <Container>
-        <div className="rounded-[22px] border border-border bg-card px-6 py-12 text-center sm:px-12">
-          <p className="eyebrow">Newsletter</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Stay in the loop.</h2>
-          <p className="mx-auto mt-3 max-w-md text-muted">
-            Get first access to new arrivals, exclusive drops and special offers.
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-accent">The list</p>
+          <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-6xl">
+            First to the drop. <span className="italic text-gradient">Never the noise.</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-background/65">
+            New arrivals, house exclusives, and the edit — delivered before it hits the floor.
           </p>
           <form
-            className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+            className="mx-auto mt-10 flex max-w-lg flex-col gap-3 sm:flex-row"
             onSubmit={handleSubmit(async (values) => {
               setStatus("idle");
               try {
@@ -60,19 +64,21 @@ export function Newsletter() {
                 placeholder="Email address"
                 aria-label="Email address"
                 aria-invalid={Boolean(errors.email)}
+                className="h-12 rounded-[2px] border-background/20 bg-background/5 text-background placeholder:text-background/45"
                 {...register("email")}
               />
               {errors.email ? (
-                <p className="mt-1.5 text-xs text-red-700">{errors.email.message}</p>
+                <p className="mt-1.5 text-xs text-red-300">{errors.email.message}</p>
               ) : null}
             </div>
-            <Button type="submit" disabled={isSubmitting} className="sm:w-32">
+            <Button type="submit" variant="inverse" disabled={isSubmitting} className="h-12 sm:w-36">
               {isSubmitting ? "Sending…" : "Subscribe"}
             </Button>
           </form>
           {status === "success" ? <p className="mt-4 text-sm text-accent">{message}</p> : null}
-          {status === "error" ? <p className="mt-4 text-sm text-red-700">{message}</p> : null}
+          {status === "error" ? <p className="mt-4 text-sm text-red-300">{message}</p> : null}
         </div>
+        </Reveal>
       </Container>
     </section>
   );

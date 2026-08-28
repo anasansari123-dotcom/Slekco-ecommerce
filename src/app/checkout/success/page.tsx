@@ -13,7 +13,7 @@ export default async function CheckoutSuccessPage({
   return (
     <Container className="py-20 text-center">
       <p className="eyebrow">Confirmed</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight">Order received.</h1>
+      <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Order received.</h1>
       <p className="mx-auto mt-4 max-w-md text-muted">
         Payment is not processed in this assessment. Your order reference is ready for the warehouse mock.
       </p>

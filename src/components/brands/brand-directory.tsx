@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 import type { Brand, Product } from "@/types";
 
 const tints: Record<string, string> = {
-  nova: "bg-[#EDE8F6]",
-  "urban-lab": "bg-[#E6EEE8]",
-  aura: "bg-[#F5E8ED]",
-  vertex: "bg-[#E5EDF3]",
-  mono: "bg-[#EBEBEB]",
-  terra: "bg-[#F1E9DE]",
+  nova: "bg-[#E8EEFF]",
+  "urban-lab": "bg-[#EEE8FF]",
+  aura: "bg-[#F3E9FF]",
+  vertex: "bg-[#E6F2FF]",
+  mono: "bg-[#ECEEF4]",
+  terra: "bg-[#E8ECF8]",
 };
 
 export function BrandDirectory({
@@ -27,7 +27,7 @@ export function BrandDirectory({
       <header className="border-b border-border">
         <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
           <p className="eyebrow">House brands</p>
-          <h1 className="mt-3 max-w-xl text-4xl font-semibold tracking-tight sm:text-6xl">
+          <h1 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-6xl">
             Brands Worth Discovering
           </h1>
           <p className="mt-4 max-w-lg text-muted">
@@ -66,14 +66,14 @@ export function BrandDirectory({
                 <div className="relative">
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute -left-2 -top-10 select-none text-[140px] font-semibold leading-none text-foreground/[0.06] sm:text-[180px]"
+                    className="pointer-events-none absolute -left-2 -top-10 select-none font-display text-[140px] leading-none text-foreground/[0.07] sm:text-[180px]"
                   >
                     {brand.name.charAt(0)}
                   </span>
                   <p className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
                     0{index + 1} / 0{brands.length}
                   </p>
-                  <h2 className="relative mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{brand.name}</h2>
+                  <h2 className="relative mt-3 font-display text-4xl sm:text-6xl">{brand.name}</h2>
                   <p className="relative mt-4 max-w-md text-lg leading-relaxed text-muted">{brand.tagline}</p>
                   <p className="relative mt-6 text-xs uppercase tracking-[0.18em] text-muted">
                     {house.length} products in the house

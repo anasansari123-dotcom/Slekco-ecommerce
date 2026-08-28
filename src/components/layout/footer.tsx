@@ -41,26 +41,32 @@ const social = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-foreground text-background">
-      <Container className="py-14 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <div className="inline-flex rounded-lg bg-background px-3 py-2">
+    <footer className="mt-auto bg-ink text-background">
+      <Container className="py-10 sm:py-16 lg:py-20">
+        <p className="font-display text-4xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+          Shop quieter.
+        </p>
+        <div className="mt-8 grid grid-cols-3 gap-x-3 gap-y-8 border-t border-background/15 pt-8 sm:mt-12 sm:gap-x-6 sm:pt-12 lg:grid-cols-5 lg:gap-10">
+          <div className="col-span-3 lg:col-span-2">
+            <div className="inline-flex rounded-md bg-background px-3 py-2">
               <Logo size="footer" />
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-background/70">
-              A multipurpose marketplace for brands worth discovering. Curated objects for modern living.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-background/65">
+              A house of independent labels — objects chosen for materials, making, and the way they live with you.
             </p>
           </div>
           {columns.map((column) => (
             <div key={column.title}>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/55">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px] sm:tracking-[0.22em]">
                 {column.title}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-background/85 hover:text-background">
+                    <Link
+                      href={link.href}
+                      className="text-[13px] text-background/80 transition-colors hover:text-background sm:text-sm"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -69,16 +75,16 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-col gap-4 border-t border-background/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-background/55">© 2026 Slekco. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mt-8 flex flex-col gap-3 border-t border-background/15 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <p className="text-xs text-background/50 sm:text-sm">© 2026 Slekco. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-5">
             {social.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm text-background/80 hover:text-background"
+                  className="text-xs text-background/70 transition-colors hover:text-accent sm:text-sm"
                 >
                   {item.label}
                 </a>

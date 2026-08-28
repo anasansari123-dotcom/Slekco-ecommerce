@@ -11,7 +11,7 @@ export default function CheckoutPage() {
   return (
     <Container className="py-10 sm:py-14">
       <p className="eyebrow">Checkout</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Delivery details</h1>
+      <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Delivery details</h1>
       <div className="mt-10">
         <CheckoutForm />
       </div>

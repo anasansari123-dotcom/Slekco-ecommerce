@@ -48,7 +48,7 @@ export default async function ProductPage({
         <ProductGallery images={product.images} name={product.name} />
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{product.brand}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{product.name}</h1>
+          <h1 className="mt-2 font-display text-3xl leading-tight sm:text-5xl">{product.name}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <StarRating rating={product.rating} count={product.reviewCount} size="md" />
             {product.badge ? <Badge>{product.badge}</Badge> : null}

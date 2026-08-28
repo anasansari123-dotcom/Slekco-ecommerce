@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f1ea;
-  --foreground: #141413;
-  --card: #fffcf7;
-  --muted: #6e6960;
-  --border: #e4dfd4;
-  --accent: #4b5bff;
-  --accent-deep: #6d28d9;
-  --ring: #4b5bff;
-  --shadow: 0 10px 30px -18px rgb(20 20 19 / 0.35);
+  --background: #f5f6fb;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --muted: #5c6070;
+  --border: #e2e5ee;
+  --accent: #2e8bff;
+  --accent-deep: #7b2fff;
+  --ink: #000000;
+  --ring: #2e8bff;
+  --brand-gradient: linear-gradient(135deg, #2e8bff 0%, #7b2fff 100%);
+  --shadow: 0 18px 50px -28px rgb(10 10 10 / 0.5);
 }
 
 @theme inline {
@@ -20,10 +22,13 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
+  --color-ink: var(--ink);
+  --background-image-brand-gradient: var(--brand-gradient);
   --font-sans: var(--font-plus-jakarta);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
+  --font-display: var(--font-instrument);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
 }
 
 * {
@@ -35,13 +40,16 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: radial-gradient(rgb(46 139 255 / 0.05) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 22%, white);
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: var(--foreground);
 }
 
 :focus-visible {
@@ -59,18 +67,166 @@ body {
 }
 
 .eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .texture {
   background-image:
-    linear-gradient(to right, rgb(20 20 19 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(20 20 19 / 0.035) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, rgb(10 10 10 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-gradient {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -24px) scale(1.08);
+  }
+}
+
+.orb-float {
+  animation: orb-float 10s ease-in-out infinite;
+}
+
+.orb-float-delayed {
+  animation: orb-float 13s ease-in-out infinite reverse;
+  animation-delay: -4s;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.35);
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.badge-pop {
+  animation: badge-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgb(255 255 255 / 0.38) 50%,
+    transparent 68%
+  );
+  transform: translateX(-130%) skewX(-14deg);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .shine::after,
+.shine:hover::after {
+  transform: translateX(130%) skewX(-14deg);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 1.5px;
+  width: 100%;
+  background-image: var(--brand-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(120%);
 }
 
 @media (prefers-reduced-motion: reduce) {

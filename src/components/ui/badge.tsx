@@ -10,7 +10,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[4px] bg-foreground px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background",
+        "inline-flex items-center bg-ink px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background",
         className,
       )}
     >
